@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XIAO LED Control (DEV)</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        button { font-size: 20px; padding: 15px 30px; margin: 10px; cursor: pointer; border-radius: 8px; border: none; }
+        .on { background-color: #ff4d4d; color: white; }
+        .off { background-color: #cccccc; color: black; }
+        #status { margin-top: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>XIAO LED Remote</h1>
+    
+    <button class="on" onclick="send('on')">LED ON</button>
+    <button class="off" onclick="send('off')">LED OFF</button>
+
+    <div id="status">ボタンを押してください</div>
+
+    <script>
+        async function send(action) {
+
+            const url = 'https://pe7cf5sxai.execute-api.ap-northeast-1.amazonaws.com/dev/CtrlLED';
+            
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerText = '送信中...';
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    mode: 'cors', // CORSを許可
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: action })
+                });
+
+                if (response.ok) {
+                    statusDiv.innerText = '成功: ' + action.toUpperCase() + ' を送りました';
+                } else {
+                    statusDiv.innerText = 'エラーが発生しました (ステータス: ' + response.status + ')';
+                }
+            } catch (error) {
+                statusDiv.innerText = '通信エラー: APIのURLやCORS設定を確認してください';
+                console.error('Error:', error);
+            }
+        }
+    </script>
+</body>
+</html>

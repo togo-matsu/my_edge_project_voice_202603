@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+C:/test/sample_project/build/CMakeFiles/bootloader
+C:/test/sample_project/build/CMakeFiles/bootloader.rule
+C:/test/sample_project/build/CMakeFiles/bootloader-complete.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+C:/test/sample_project/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule
